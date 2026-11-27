@@ -1,17 +1,4 @@
-"""
-agent.py
---------
-The conversational "brain" of the assistant.
 
-Two modes:
-  1. LLM mode   - if a free GROQ_API_KEY is set, a Llama model understands
-                  natural speech and writes friendly replies.
-  2. Rule mode  - no key needed. Keyword/regex rules pull out city, budget,
-                  bedrooms, etc. The app always works, even offline.
-
-The *code* (not the LLM) decides which question comes next and when the
-conversation is finished, so the flow is always predictable.
-"""
 
 import json
 import os
@@ -33,12 +20,12 @@ WORD_NUM = {"one": 1, "single": 1, "two": 2, "double": 2, "three": 3,
 NEGATIVE = re.compile(r"\b(no|nope|nothing|none|that'?s (it|all)|no other|"
                       r"doesn'?t matter|don'?t care|anything is fine|all good)\b")
 
-AGENT_NAME = "Riya"
+AGENT_NAME = "Bobby"
 
 
-# ------------------------------------------------------------ API key lookup
+
 def _get_secret(name, default=None):
-    """Read a value from env vars or Streamlit secrets (whichever exists)."""
+    
     if os.getenv(name):
         return os.getenv(name)
     try:
@@ -63,7 +50,7 @@ def llm_enabled():
     return get_llm()[0] is not None
 
 
-# ------------------------------------------------------------ rule extraction
+
 def parse_budget(text):
     t = text.lower().replace(",", "").replace("₹", " ")
     best = None
@@ -154,7 +141,6 @@ def extract_rules(text, prefs):
     return found
 
 
-# ------------------------------------------------------------ LLM extraction
 def extract_llm(text, prefs, history):
     client, model = get_llm()
     if client is None:
@@ -191,7 +177,7 @@ Convert '25k' to 25000 and '1.2 lakh' to 120000. Studios and PGs have 1 bedroom.
 
 
 def clean_prefs(raw):
-    """Validate values coming from the LLM so bad data never reaches the DB."""
+    
     out = {}
     city = raw.get("city")
     if isinstance(city, str):
@@ -217,7 +203,7 @@ def clean_prefs(raw):
     return out
 
 
-# ------------------------------------------------------------ conversation
+
 QUESTIONS = {
     "city": "Which city would you like to rent in? I have listings in "
             "Bangalore, Mumbai, Pune, Delhi and Hyderabad.",
@@ -292,7 +278,7 @@ def process_message(text, prefs, history, state):
             "Your matches are ready, tap See my recommendations."), True
 
 
-# ------------------------------------------------------------ property chatbot
+
 def owner_card(p):
     digits = re.sub(r"\D", "", p["owner_phone"])
     return (
