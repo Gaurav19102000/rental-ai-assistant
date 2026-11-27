@@ -1,12 +1,5 @@
-"""
-database.py
------------
-Everything related to the SQLite database:
-  * creating tables
-  * loading properties from data/properties.csv (or generating sample ones)
-  * saving rental requests and selected properties (leads)
-  * searching + ranking properties against the user's preferences
-"""
+
+
 
 import csv
 import json
@@ -19,7 +12,7 @@ BASE_DIR = Path(__file__).parent
 DB_PATH = BASE_DIR / "rentals.db"
 CSV_PATH = BASE_DIR / "data" / "properties.csv"
 
-# Cities and localities used for sample data and for understanding speech.
+
 CITIES = {
     "Bangalore": ["Koramangala", "Indiranagar", "HSR Layout", "Whitefield",
                   "Electronic City", "Marathahalli", "Jayanagar", "BTM Layout"],
@@ -42,7 +35,7 @@ FIELDS = ["id", "title", "city", "area", "address", "property_type", "bedrooms",
           "description", "owner_name", "owner_phone", "owner_email"]
 
 
-# ---------------------------------------------------------------- connection
+
 def get_conn():
     conn = sqlite3.connect(DB_PATH, check_same_thread=False)
     conn.row_factory = sqlite3.Row
@@ -50,7 +43,7 @@ def get_conn():
 
 
 def init_db():
-    """Create tables and load properties the first time the app starts."""
+
     with get_conn() as conn:
         conn.executescript("""
         CREATE TABLE IF NOT EXISTS properties (
@@ -83,7 +76,7 @@ def init_db():
             )
 
 
-# ---------------------------------------------------------------- sample data
+
 def load_csv():
     with open(CSV_PATH, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))

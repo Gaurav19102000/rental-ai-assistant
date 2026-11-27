@@ -1,7 +1,4 @@
-"""
-app.py  -  RentEase AI : voice-powered rental property assistant
-Run locally with:   streamlit run app.py
-"""
+
 
 import io
 import re
@@ -15,7 +12,7 @@ import database as db
 
 st.set_page_config(page_title="RentEase AI", page_icon="🏠", layout="wide")
 
-# Optional voice packages: the app still works (typing only) if they're missing.
+
 try:
     from gtts import gTTS
     TTS_OK = True
@@ -39,7 +36,7 @@ h1, h2, h3 {letter-spacing: -0.01em;}
 """, unsafe_allow_html=True)
 
 
-# ------------------------------------------------------------------ state
+
 @st.cache_resource
 def setup_database():
     db.init_db()
@@ -66,7 +63,7 @@ def go(step):
     st.rerun()
 
 
-# ------------------------------------------------------------------ voice out
+
 @st.cache_data(show_spinner=False, max_entries=200)
 def tts_mp3(text):
     buf = io.BytesIO()
@@ -150,7 +147,7 @@ def agent_says(text):
     st.session_state.speak_text = text
 
 
-# ------------------------------------------------------------------ sidebar
+
 def sidebar():
     with st.sidebar:
         st.markdown("## 🏠 RentEase AI")
@@ -174,7 +171,7 @@ def sidebar():
             go("admin")
 
 
-# ------------------------------------------------------------------ step 1
+
 def page_request():
     st.title("Find your next home with a quick conversation")
     st.write("Fill in your details, then talk to Riya, our voice assistant. "
@@ -206,7 +203,7 @@ def page_request():
         go("voice")
 
 
-# ------------------------------------------------------------------ step 2
+
 PREF_LABELS = {"city": "City", "area": "Locality", "property_type": "Type",
                "bedrooms": "Bedrooms", "budget": "Max budget", "furnishing": "Furnishing",
                "pets": "Pet friendly", "parking": "Parking"}
@@ -286,7 +283,7 @@ def page_voice():
         handle_user_text(typed)
 
 
-# ------------------------------------------------------------------ step 3
+
 def property_card(p, number, key_prefix="sel"):
     with st.container(border=True):
         st.markdown(f"**Option {number}** &nbsp; <span class='match'>{p['match']}% match</span>",
@@ -399,7 +396,7 @@ def page_results():
         st.rerun()
 
 
-# ------------------------------------------------------------------ step 4
+
 def page_chat():
     p = st.session_state.selected
     if not p:
@@ -436,7 +433,7 @@ def page_chat():
         st.rerun()
 
 
-# ------------------------------------------------------------------ admin
+
 def page_admin():
     """
     Admin dashboard: lets the project owner see every rental request
@@ -503,7 +500,7 @@ def page_admin():
         st.rerun()
 
 
-# ------------------------------------------------------------------ main
+
 setup_database()
 init_state()
 sidebar()
