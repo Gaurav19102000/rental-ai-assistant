@@ -1,7 +1,7 @@
 # 🏠 RentEase AI: Voice-Powered Rental Property Assistant
 
 A web app where a tenant fills a short rental request form, then **talks** to an AI
-agent ("Riya") right in the browser. Riya collects the city, property type, bedrooms
+agent ("Bobby") right in the browser. Bobby collects the city, property type, bedrooms
 and budget, searches a property database, recommends the best matches, and, once
 the tenant selects one, shares the owner's contact and full property details in a chatbot.
 
@@ -13,7 +13,7 @@ reply both run in the browser for free.
 ## 1. How it works
 
 ```
-Rental request form ──► Voice chat with Riya ──► Matching & ranking ──► Select property ──► Chatbot shares owner contact
+Rental request form ──► Voice chat with Bobby ──► Matching & ranking ──► Select property ──► Chatbot shares owner contact
    (Streamlit form)      (browser mic → text)      (SQLite + scoring)                          (+ answers questions)
 ```
 
@@ -152,7 +152,7 @@ To stop the app, click in the terminal and press **Ctrl + C**.
 
 1. **Rental request:** enter a name, phone and city (e.g. Bangalore), then click
    *Submit and start voice chat*.
-2. **Talk to Riya:** she greets you out loud. Click **🎙️ Tap to speak**, allow the microphone
+2. **Talk to Bobby:** she greets you out loud. Click **🎙️ Tap to speak**, allow the microphone
    when Chrome asks, say *"I want a two BHK apartment"*, then click **⏹️ Stop and send**.
    Answer her questions: budget (*"thirty five thousand"* or *"35k"*), then any extras
    (*"semi furnished with parking"* or *"no"*). You can type in the box at the bottom instead.
@@ -264,7 +264,7 @@ To regenerate the original sample data: `python database.py`.
 | `python` is not recognized | Reinstall Python and tick **Add to PATH**, or use `py` (Windows) / `python3` (Mac). |
 | `streamlit` is not recognized | Activate the venv first (step 3.3), then `pip install -r requirements.txt`. |
 | Mic button does nothing | Use Chrome/Edge, click the 🔒 icon in the address bar → allow Microphone, reload. |
-| Riya hears me but gets words wrong | Speak a bit slower and closer to the mic, or type the answer. |
+| Bobby hears me but gets words wrong | Speak a bit slower and closer to the mic, or type the answer. |
 | No voice reply | Check the "Speak replies aloud" toggle and your speakers. Voice reply needs internet. Some browsers block autoplay until you click on the page once. |
 | Sidebar shows "Built-in rules" though I added a key | The file must be named exactly `.streamlit/secrets.toml` (not `.txt`). Restart the app. On the cloud, check *App settings → Secrets*. |
 | "No homes match" | Budget may be too low for that city/type. Tap *Change my preferences* and say a higher budget. |
