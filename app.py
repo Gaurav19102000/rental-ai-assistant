@@ -19,7 +19,7 @@ try:
 except ImportError:
     TTS_OK = False
 
-STEPS = {"request": "Rental request", "voice": "Talk to Riya",
+STEPS = {"request": "Rental request", "voice": "Talk to Bobby",
          "results": "Recommendations", "chat": "Owner details & chat"}
 STEP_ORDER = list(STEPS)
 
@@ -174,7 +174,7 @@ def sidebar():
 
 def page_request():
     st.title("Find your next home with a quick conversation")
-    st.write("Fill in your details, then talk to Riya, our voice assistant. "
+    st.write("Fill in your details, then talk to Bobby, our voice assistant. "
              "She'll ask about your budget and needs and show matching homes in seconds.")
     with st.form("request_form"):
         c1, c2 = st.columns(2)
@@ -210,7 +210,7 @@ PREF_LABELS = {"city": "City", "area": "Locality", "property_type": "Type",
 
 
 def show_prefs(prefs):
-    st.markdown("#### What Riya knows so far")
+    st.markdown("#### What Bobby knows so far")
     for k, label in PREF_LABELS.items():
         v = prefs.get(k)
         if v in (None, ""):
@@ -233,7 +233,7 @@ def handle_user_text(text):
     next_turn()
     hist = st.session_state.messages
     hist.append({"role": "user", "content": text})
-    with st.spinner("Riya is thinking..."):
+    with st.spinner("Bobby is thinking..."):
         reply, done = agent.process_message(text, st.session_state.prefs, hist[:-1],
                                             st.session_state.agent_state)
     agent_says(reply)
@@ -243,14 +243,14 @@ def handle_user_text(text):
 
 
 def page_voice():
-    st.title("🎙️ Talk to Riya")
+    st.title("🎙️ Talk to Bobby")
     left, right = st.columns([3, 2], gap="large")
 
     with left:
         last = next((m["content"] for m in reversed(st.session_state.messages)
                      if m["role"] == "assistant"), "")
         with st.container(border=True):
-            st.markdown(f"**🏠 Riya:** {last}")
+            st.markdown(f"**🏠 Bobby:** {last}")
             speak_pending()
             spoken = voice_input("voice", "Your answer sends automatically.")
 
@@ -375,7 +375,7 @@ def page_results():
     results = st.session_state.results
     if not results:
         st.warning("No homes match those preferences yet. Try a higher budget or a different "
-                   "property type. Tap **Change my preferences** to tell Riya.")
+                   "property type. Tap **Change my preferences** to tell Bobby.")
     else:
         cols = st.columns(3)
         for i, p in enumerate(results):
@@ -426,7 +426,7 @@ def page_chat():
     if q:
         next_turn()
         st.session_state.chat.append({"role": "user", "content": q})
-        with st.spinner("Riya is checking..."):
+        with st.spinner("Bobby is checking..."):
             answer = agent.property_chat(q, p, st.session_state.chat[:-1])
         st.session_state.chat.append({"role": "assistant", "content": answer})
         st.session_state.speak_text = answer
@@ -480,7 +480,7 @@ def page_admin():
         st.info("No properties selected yet. Complete a search and tap Select this property to see one here.")
 
     st.subheader("Rental requests")
-    st.caption("Everyone who submitted the form, with the preferences Riya collected.")
+    st.caption("Everyone who submitted the form, with the preferences Bobby collected.")
     if reqs:
         df = pd.DataFrame(reqs).rename(columns={
             "id": "Request #", "name": "Name", "email": "Email", "phone": "Phone", "city": "City",
